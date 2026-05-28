@@ -2,8 +2,6 @@ package com.example.tiendaapp;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
@@ -17,30 +15,39 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_main);
 
         bottomNavigation = findViewById(R.id.bottomNavigation);
 
+        // CARGAR FRAGMENT PRODUCTOS
         loadFragment(new ProductosFragment());
 
+        // MENU INFERIOR
         bottomNavigation.setOnItemSelectedListener(item -> {
 
+            // PRODUCTOS
             if(item.getItemId() == R.id.nav_productos){
 
                 loadFragment(new ProductosFragment());
                 return true;
             }
 
+            // VENTAS
             if(item.getItemId() == R.id.nav_ventas){
 
                 loadFragment(new VentasFragment());
                 return true;
             }
 
+            // CONFIGURACION
             if(item.getItemId() == R.id.nav_config){
 
                 startActivity(
-                        new Intent(this, ConfigActivity.class)
+                        new Intent(
+                                this,
+                                ConfigActivity.class
+                        )
                 );
 
                 return true;
@@ -50,42 +57,12 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    // CAMBIAR FRAGMENTS
     private void loadFragment(Fragment fragment){
 
         getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.container, fragment)
                 .commit();
-    }
-
-    public static class AgregarProductoActivity extends AppCompatActivity {
-
-        EditText etNombre, etPrecio;
-        Button btnGuardar;
-
-        @Override
-        protected void onCreate(Bundle savedInstanceState) {
-            super.onCreate(savedInstanceState);
-            setContentView(R.layout.activity_agregar_producto);
-
-            etNombre = findViewById(R.id.etNombre);
-            etPrecio = findViewById(R.id.etPrecio);
-            btnGuardar = findViewById(R.id.btnGuardar);
-
-            btnGuardar.setOnClickListener(v -> {
-
-                String nombre = etNombre.getText().toString();
-
-                double precio = Double.parseDouble(
-                        etPrecio.getText().toString()
-                );
-
-                DataRepository.agregarProducto(
-                        new com.example.tiendaapp.Producto(nombre, precio)
-                );
-
-                finish();
-            });
-        }
     }
 }

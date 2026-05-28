@@ -3,6 +3,7 @@ package com.example.tiendaapp;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -45,6 +46,10 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.ViewHo
         );
 
         holder.tvCantidad.setText("Cantidad: 10");
+
+        holder.imgProducto.setImageResource(
+                producto.getImagen()
+        );
     }
 
     @Override
@@ -55,6 +60,7 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.ViewHo
     public static class ViewHolder extends RecyclerView.ViewHolder {
 
         TextView tvNombre, tvPrecio, tvCantidad;
+        ImageView imgProducto;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -62,6 +68,8 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.ViewHo
             tvNombre = itemView.findViewById(R.id.tvNombre);
             tvPrecio = itemView.findViewById(R.id.tvPrecio);
             tvCantidad = itemView.findViewById(R.id.tvCantidad);
+
+            imgProducto = itemView.findViewById(R.id.imgProducto);
         }
     }
 }

@@ -41,15 +41,30 @@ public class ProductosFragment extends Fragment {
         if(listaProductos.isEmpty()){
 
             DataRepository.agregarProducto(
-                    new Producto("Laptop",15000)
+
+                    new Producto(
+                            "Laptop",
+                            15000,
+                            android.R.drawable.ic_menu_gallery
+                    )
             );
 
             DataRepository.agregarProducto(
-                    new Producto("Mouse",300)
+
+                    new Producto(
+                            "Mouse",
+                            300,
+                            android.R.drawable.ic_menu_camera
+                    )
             );
 
             DataRepository.agregarProducto(
-                    new Producto("Teclado",600)
+
+                    new Producto(
+                            "Teclado",
+                            600,
+                            android.R.drawable.ic_menu_slideshow
+                    )
             );
         }
 
@@ -75,6 +90,7 @@ public class ProductosFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+
         adapter.notifyDataSetChanged();
     }
 }
